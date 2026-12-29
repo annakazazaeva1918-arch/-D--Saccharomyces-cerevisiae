@@ -211,4 +211,4 @@ write.xlsx(x = DEGs, file = "DEGs_yeast.xlsx", rowNames = TRUE)
 
 ## Список литературы
 1. https://doi.org/10.1007/s00253-023-12863-z
-2. yeastgenome.org
+2. https://yeastgenome.org/

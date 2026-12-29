@@ -40,7 +40,8 @@ read.xlsx("Rt4.xlsx", sheet = 2) — загрузка данных из втор
 ```
 str(test_table) — вывод структуры таблицы: типы столбцов, количество наблюдений и переменных.
 ```
-<img width="1481" height="1015" alt="Снимок экрана (64)" src="https://github.com/user-attachments/assets/b273ed13-2dfc-4ae5-a30f-46fba8fca213" />
+![Uploading Снимок экрана (63).png…]()
+
 
 ```
 hist(test_table$OD600_final) — построение гистограммы распределения значений переменной OD600_final.

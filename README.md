@@ -77,4 +77,62 @@ for sample in `ls *_1.fastq`; do base=$(basename $sample "_1.fastq"); \
 hisat2 -x yeast_index --known-splicesite-infile yeast_splice_sites.txt -p 8 \
 -1 ${base}_1.fastq -2 ${base}_2.fastq | samtools view --threads 2 -bS | samtools sort --threads 2 -o $base.bam; done
 ```
+
+Затем вводим следующие команды, в результате которых создаётся файл allSamples.featureCounts.txt, в котором строки соответствуют генам, столбцы — образцам, а значения — количеству ридов. Этот файл можно напрямую использовать для последующего дифференциального анализа экспрессии в R.
 ## **Анализ дифференциальной экспрессии в R**
+```
+# export
+export PATH=$PATH:/media/secondary/apps/subread-2.0.4-Linux-x86_64/bin
+## featureCounts: quantify
+featureCounts -s 2 -T 2 -p -a Saccharomyces_cerevisiae.R64-1-1.108.gtf \
+-o allSamples.featureCounts.txt $(ls *.bam)
+```
+
+## **Анализ дифференциальной экспрессии в R**
+
+далее мы можем визуализировать полученные данные в RStudio. для этого нам нужно с начало скачать необходимые пакеты данных
+
+```
+install.packages("BiocManager")
+BiocManager::install("EnhancedVolcano")
+BiocManager::install("DESeq2")
+```
+
+Затем вводим команды для чтения матрицы количеств из файла.
+
+```
+count_table <- read.delim("allSamples.featureCounts.txt", skip=1, row.names="Geneid") / читает файл с количествами ридов. skip=1 пропускает служебную строку-комментарий, row.names="Geneid" делает идентификаторы генов именами строк. На выходе — таблица: строки = гены, столбцы = образцы, значения = число ридов.
+sample_table <- data.frame(condition=c("DL", "DL", "DL", "control", "control","control")) / создаёт таблицу условий эксперимента: 3 образца DL (обработка D-лактатом) и 3 образца control. Порядок соответствует порядку столбцов в count_table.
+```
+
+После этого мы пишем код для дифференциального анализа экспрессии генов с помощью DESeq2
+```
+library(DESeq2)
+ddsFullCountTable <- DESeqDataSetFromMatrix(
+  countData = count_table[,6:11], colData = sample_table, design = ~ condition)
+dds <- DESeq(ddsFullCountTable)
+res <- results(dds)
+```
+
+код для визуализации результатов DESeq2 и отбора дифференциально экспрессируемых генов (DEGs).
+
+```
+library(EnhancedVolcano)
+EnhancedVolcano(res, lab = rownames(res),
+                x = 'log2FoldChange', y = 'pvalue',
+                pCutoff=0.05, pCutoffCol = 'padj', FCcutoff = 1,
+                title="Saccharomyces cerevisiae", subtitle="45 мМ D-лактата",
+                col = c("grey30", "grey30", "grey30", "red2"),
+                xlab="", ylab = bquote(~-Log[10] ~ italic(p)),
+                caption="", selectLab = "", legendPosition = 'none')
+DEGs <- res[abs(res$log2FoldChange) > 1 & res$padj < 0.05 & complete.cases(res$padj), ]
+DEGs <- DEGs[order(DEGs$log2FoldChange), ]
+DEGs$gene <- row.names(DEGs)
+library(openxlsx)
+write.xlsx(x = DEGs, file = "DEGs_yeast.xlsx", rowNames = TRUE)
+```
+на выходе мы получаем вулкан-плот для дрожжей при 45 мМ D-лактата
+<img width="506" height="445" alt="Снимок экрана (88)" src="https://github.com/user-attachments/assets/1f7d9216-6f10-47cc-b904-0ec86da0f9c9" />
+
+
+

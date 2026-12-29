@@ -5,6 +5,7 @@
 
 
 <img width="700" height="460" alt="изображение" src="https://github.com/user-attachments/assets/24d47e0f-91c9-4394-8405-b8df647ee7c6" />
+
 https://wwwn.cdc.gov/phil/Details.aspx?pid=22980
 
 В этом репозитории будет представлен анализ статьи doi.org/10.1007/s00253-023-12863-z «Влияние D-лактата на дрожжи Saccharomyces cerevisiae».

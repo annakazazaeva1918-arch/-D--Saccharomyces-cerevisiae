@@ -1,3 +1,6 @@
+<img width="1280" height="640" alt="ава" src="https://github.com/user-attachments/assets/2758aaaa-1385-46b3-a85b-9c95929d9178" />
+
+
 # **Анализ статьи "Влияние D-лактата на дрожжи *Saccharomyces cerevisiae*"**
 ## **(прямая ссылка на статью https://doi.org/10.1007/s00253-023-12863-z)**
 

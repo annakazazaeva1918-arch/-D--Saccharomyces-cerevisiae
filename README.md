@@ -40,7 +40,8 @@ read.xlsx("Rt4.xlsx", sheet = 2) — загрузка данных из втор
 ```
 str(test_table) — вывод структуры таблицы: типы столбцов, количество наблюдений и переменных.
 ```
-![Uploading Снимок экрана (63).png…]()
+<img width="1468" height="972" alt="Снимок экрана (63)" src="https://github.com/user-attachments/assets/eee28690-8a0f-4d75-91de-aa610559307a" />
+
 
 
 ```

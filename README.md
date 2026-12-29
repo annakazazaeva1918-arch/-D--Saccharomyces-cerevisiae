@@ -52,7 +52,8 @@ hist(test_table$OD600_final) — построение гистограммы р�
 ```
 shapiro.test(test_table$OD600_final) — проверка нормальности распределения OD600_final с помощью теста Шапиро–Уилка (H₀: данные распределены нормально).
 ```
-	Shapiro-Wilk normality test
+```
+Shapiro-Wilk normality test
 
 data:  test_table$OD600_final
 W = 0.98397, p-value = 0.7048
